@@ -38,5 +38,5 @@ Network split: Solana mainnet is read-only market data only; execution is paper;
 
 - GitHub repo: https://github.com/Omooii/No-Receipt-No-Perp
 - Live demo (GitHub Pages): https://omooii.github.io/No-Receipt-No-Perp/
-- Video: https://youtube.com/shorts/6JVkwZ8PfF0
+- Video: https://youtube.com/shorts/cVBSOpGIqR8
 - Solana receiving/payout address for this entry (confirmed by Tatang 8 Dec 2026): `BhCMVDryUsrT5FV3RZwNjKWpft2FjNSLaDxS2L2m1ZDA`
