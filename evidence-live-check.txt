@@ -1,0 +1,7 @@
+Jupiter lite-api status 200 CORS http://127.0.0.1:8791
+3NZ9JM usdPrice 47181.7782516407 24h% 0.65 block 478818507
+7vfCXT usdPrice 1436.7887605492556 24h% -1.05 block 478818402
+So1111 usdPrice 59.35092717138889 24h% -3.41 block 478818516
+SAFE approved true maxLoss 9.18 liq 39.86
+BLOCKED approved false reasons 5
+paper close +2% pnl 5.82 receipt sha256 a1b0edb084b960852282412b7fd6cf34e250a46e3b2a0f6be8d9887e69df9471

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>No Receipt, No Perp — risk-first Solana perp terminal (paper)</title>
+<meta name="description" content="A risk-first Solana perp terminal for beginners: the guard blocks unsafe trades before they open, and every closed paper trade gets a verifiable SHA-256 receipt.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="phone">
+  <header>
+    <div>
+      <h1>No Receipt,<br>No Perp</h1>
+      <p class="tag">Mainnet prices, read-only. Paper execution — no wallet, no signing, no real funds.</p>
+    </div>
+    <div class="balance"><span>Paper balance</span><strong id="balance">$10,000</strong></div>
+  </header>
+
+  <div id="feedBanner" class="banner warn" role="status" aria-live="polite">Connecting to Jupiter Price API…</div>
+
+  <nav class="markets" id="markets" aria-label="Market"></nav>
+
+  <section class="card price-card">
+    <div class="price-row">
+      <div><div class="pair" id="pairLabel">SOL-PERP</div><div class="price" id="price">—</div></div>
+      <div class="chg" id="chg24">24h —</div>
+    </div>
+    <canvas id="spark" width="640" height="120" aria-hidden="true"></canvas>
+    <div class="source" id="source">Source: Jupiter Price API v3 (Solana) · waiting…</div>
+  </section>
+
+  <section class="card">
+    <div class="side-toggle" role="group" aria-label="Side">
+      <button id="btnLong" class="long active" type="button" aria-pressed="true">▲ Long</button>
+      <button id="btnShort" class="short" type="button" aria-pressed="false">▼ Short</button>
+    </div>
+
+    <label class="field"><span>Collateral (paper USD)</span>
+      <input id="collateral" type="number" inputmode="decimal" min="5" step="5" value="100">
+    </label>
+    <div class="chips" id="collChips">
+      <button type="button" data-v="25">$25</button><button type="button" data-v="100">$100</button>
+      <button type="button" data-v="250">$250</button><button type="button" data-v="1000">$1,000</button>
+    </div>
+
+    <label class="field"><span>Leverage <strong id="levLabel">3x</strong> <em id="capLabel"></em></span>
+      <input id="leverage" type="range" min="1" max="20" step="1" value="3">
+    </label>
+
+    <div class="two">
+      <label class="field"><span>Take-profit %</span>
+        <input id="tp" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="6"></label>
+      <label class="field"><span>Stop-loss %</span>
+        <input id="sl" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="3"></label>
+    </div>
+
+    <div class="presets">
+      <button id="presetSafe" type="button">✓ Safe example</button>
+      <button id="presetBlocked" type="button">⛔ Try a blocked trade</button>
+    </div>
+  </section>
+
+  <section class="card guard" id="guardCard">
+    <div class="guard-head"><span id="guardVerdict" role="status" aria-live="polite">GUARD CHECKING…</span><span id="guardScore"></span></div>
+    <ul id="guardList"></ul>
+    <div class="grid" id="guardGrid"></div>
+  </section>
+
+  <button id="openBtn" class="cta" type="button" disabled>Open paper position</button>
+
+  <section class="card" id="positionCard" hidden>
+    <div class="guard-head"><span id="posTitle">Open position</span><span id="posPnl"></span></div>
+    <div class="grid" id="posGrid"></div>
+    <button id="closeBtn" class="cta danger" type="button">Close position &amp; mint receipt</button>
+  </section>
+
+  <section class="card">
+    <div class="guard-head"><span>Trade journal &amp; receipts</span><span id="journalCount"></span></div>
+    <div id="journal"><p class="muted">No closed trades yet. Close a paper position and its SHA-256 receipt lands here.</p></div>
+  </section>
+
+  <footer>
+    Network split: Solana mainnet is read-only market data only; execution is paper; receipts are local hashes (devnet-anchorable). Reference prices: Jupiter Price API v3 (keyless, Solana); these are token/spot reference prices, not a perp venue mark price.
+    Liquidation/fee figures are labelled estimates, not a venue quote.
+    Receipts are local SHA-256 hashes — not on-chain transactions.
+    Built during the Solana Perps &amp; Prediction Markets hackathon.
+  </footer>
+</main>
+<script src="risk.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
