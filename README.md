@@ -4,6 +4,7 @@
 
 - Repository: https://github.com/Omooii/No-Receipt-No-Perp
 - Live demo (GitHub Pages): https://omooii.github.io/No-Receipt-No-Perp/
+- Demo video: https://youtube.com/shorts/6JVkwZ8PfF0
 - Network split: Solana mainnet read-only prices · paper execution · local SHA-256 receipt (not an on-chain transaction)
 
 ## The problem
