@@ -40,7 +40,7 @@ Guard rules (all unit-tested):
 Static site, no build step, no API key, no wallet:
 
 ```bash
-cd no-receipt-no-perp
+# from the repository root
 python3 -m http.server 8791
 # open http://127.0.0.1:8791/
 ```
@@ -62,6 +62,8 @@ node --test "tests/*.test.mjs"
 | `risk.js` | Pure deterministic risk engine — same code in browser and tests |
 | `tests/risk.test.mjs` | 14 unit tests over the guard, PnL and receipt hashing |
 | `AUDIT.md` | AI-assisted self-audit, fixes and remaining risks |
+| `SUBMISSION.md` | Submission description, links and verification summary |
+| `LESSONS.md` | Build lessons and follow-up notes |
 | `evidence-live-check.txt` | Recorded live-endpoint verification from build day |
 
 Price sources, in order: Jupiter Price API v3 via `lite-api.jup.ag` (keyless, CORS-enabled; `api.jup.ag` sends no CORS header so browsers cannot read it), then Coinbase Exchange public spot as a **labelled fallback**, then a clearly labelled offline demo simulator. The UI always names its current source and update time.

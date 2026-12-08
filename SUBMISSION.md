@@ -1,17 +1,8 @@
-# Submission draft — Solana Perps & Prediction Markets
+# No Receipt, No Perp — Solana Perps & Prediction Markets
 
-Status: DRAFT ONLY. Title “No Receipt, No Perp” approved by Tatang 8 Dec 2026. Not registered, not submitted; Tatang approves final text before anything is sent.
-Deadline: 9 Dec 2026 04:00 WIB. Main track $50,000 / 6 winners.
+Prepared submission package for the main track. The project was built from scratch during the hackathon sprint on 8 Dec 2026.
 
-## Title options (collision check 8 Dec 2026)
-
-Quick web search found no existing product named "No Receipt, No Perp", "ReceiptGuard", "Guarded Perp" or "Perp Receipt". Nearby names to avoid: Guardrail (AI-agent perp stop switch, Solana devnet), Halley (perp risk layer), Perpboard, Perk. Our title describes the action and does not collide.
-
-1. **No Receipt, No Perp** ← recommended: memorable, states the rule, matches the receipt mechanic.
-2. Guard First, Perp Second — clear but flat.
-3. Blocked Before Liquidated — descriptive, less ownable.
-
-## Short description (one line)
+## Short description
 
 A risk-first Solana perp terminal for beginners: a deterministic guard blocks unsafe leveraged trades before they open, and every closed paper trade gets a verifiable SHA-256 receipt.
 
@@ -25,18 +16,16 @@ Only a passing trade opens a clearly labelled paper position, with live PnL and 
 
 Network split: Solana mainnet is read-only market data only; execution is paper; receipts are local SHA-256 hashes (devnet-anchorable). No mainnet transaction, wallet signing, or real funds. Liquidation and fee figures are labelled estimates. Receipts are local hashes, not on-chain transactions. Built from scratch during this hackathon.
 
-## Demo script (60–90s)
+## Verification
 
-1. Open app — live SOL price + Solana block id visible. (5s)
-2. Tap "Try a blocked trade" — guard refuses 20x with named reasons. (15s)
-3. Tap "Safe example" — guard passes, show max loss locked at $9.18, liquidation distance. (15s)
-4. Open paper long, show live PnL card. (15s)
-5. Close position — receipt appears; tap Verify → hash matches. (15s)
-6. Show `node --test` 14/14 and README safety section. (10s)
+- Unit tests: `node --test "tests/*.test.mjs"` — 14/14 passing.
+- AI-assisted self-audit: see `AUDIT.md`; High/Medium findings were fixed and regression-tested.
+- Live endpoint evidence: see `evidence-live-check.txt`.
+- Demo flow: blocked 20x trade with named reasons, safe example, paper position open/close, SHA-256 receipt verification.
 
 ## Links
 
 - GitHub repo: https://github.com/Omooii/No-Receipt-No-Perp
 - Live demo (GitHub Pages): https://omooii.github.io/No-Receipt-No-Perp/
 - Video: https://youtube.com/shorts/cVBSOpGIqR8
-- Solana receiving/payout address for this entry (confirmed by Tatang 8 Dec 2026): `BhCMVDryUsrT5FV3RZwNjKWpft2FjNSLaDxS2L2m1ZDA`
+- Solana receiving/payout address: `BhCMVDryUsrT5FV3RZwNjKWpft2FjNSLaDxS2L2m1ZDA`
